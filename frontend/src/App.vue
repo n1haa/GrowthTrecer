@@ -9,38 +9,54 @@
       <nav class="primary-navigation" aria-label="Основная навигация">
         <ul class="primary-navigation__list">
           <li>
-            <span class="navigation-item navigation-item--active" aria-current="page">
+            <RouterLink
+              to="/overview"
+              class="navigation-item"
+              active-class="navigation-item--active"
+            >
               Обзор
-            </span>
+            </RouterLink>
           </li>
-          <li><span class="navigation-item">Проекты</span></li>
-          <li><span class="navigation-item">Гипотезы</span></li>
-          <li><span class="navigation-item">Эксперименты</span></li>
+          <li>
+            <RouterLink
+              to="/projects"
+              class="navigation-item"
+              active-class="navigation-item--active"
+            >
+              Проекты
+            </RouterLink>
+          </li>
+          <li>
+            <RouterLink
+              to="/hypotheses"
+              class="navigation-item"
+              active-class="navigation-item--active"
+            >
+              Гипотезы
+            </RouterLink>
+          </li>
+          <li>
+            <RouterLink
+              to="/experiments"
+              class="navigation-item"
+              active-class="navigation-item--active"
+            >
+              Эксперименты
+            </RouterLink>
+          </li>
         </ul>
       </nav>
     </aside>
 
-    <main id="overview" class="workspace">
-      <header class="workspace-header">
-        <p class="workspace-header__eyebrow">Обзор</p>
-        <h1>Рабочее пространство</h1>
-        <p class="workspace-header__description">
-          Управляйте маркетинговыми гипотезами и экспериментами в одном месте
-        </p>
-      </header>
-
-      <section class="setup-state" aria-labelledby="setup-state-title">
-        <span class="setup-state__marker" aria-hidden="true"></span>
-        <div>
-          <h2 id="setup-state-title">Рабочее пространство пока не настроено</h2>
-          <p>
-            После настройки здесь появится информация о проектах, гипотезах и экспериментах.
-          </p>
-        </div>
-      </section>
+    <main class="workspace">
+      <RouterView />
     </main>
   </div>
 </template>
+
+<script setup lang="ts">
+import { RouterLink, RouterView } from 'vue-router'
+</script>
 
 <style scoped>
 .application-shell {
@@ -100,6 +116,12 @@
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.navigation-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .navigation-item--active {
@@ -111,73 +133,6 @@
 .workspace {
   min-width: 0;
   padding: clamp(var(--space-8), 5vw, var(--space-12));
-}
-
-.workspace-header {
-  max-width: 52rem;
-}
-
-.workspace-header__eyebrow {
-  margin: 0 0 var(--space-2);
-  color: var(--color-accent);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-h1 {
-  margin: 0;
-  color: var(--color-text-primary);
-  font-size: var(--font-size-display);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.04em;
-  line-height: var(--line-height-tight);
-}
-
-.workspace-header__description {
-  max-width: 42rem;
-  margin: var(--space-4) 0 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-body);
-}
-
-.setup-state {
-  display: flex;
-  max-width: 52rem;
-  align-items: flex-start;
-  gap: var(--space-4);
-  margin-top: var(--space-12);
-  padding: var(--space-6);
-  border: var(--border-default);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-.setup-state__marker {
-  width: 0.625rem;
-  height: 0.625rem;
-  flex: 0 0 auto;
-  margin-top: 0.375rem;
-  border-radius: var(--radius-full);
-  background: var(--color-accent-subtle);
-  outline: 1px solid var(--color-border);
-}
-
-.setup-state h2 {
-  margin: 0;
-  color: var(--color-text-primary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-}
-
-.setup-state p {
-  margin: var(--space-2) 0 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-body);
 }
 
 @media (max-width: 48rem) {
@@ -225,12 +180,6 @@ h1 {
 
   .workspace {
     padding: var(--space-8) var(--space-4);
-  }
-
-  .setup-state {
-    gap: var(--space-3);
-    margin-top: var(--space-8);
-    padding: var(--space-4);
   }
 }
 </style>
