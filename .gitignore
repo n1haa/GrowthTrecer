@@ -1,0 +1,33 @@
+# Node.js
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# Переменные окружения
+.env
+.env.*
+!.env.example
+*.env
+
+# IDE и редакторы
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
